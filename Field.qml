@@ -1,18 +1,12 @@
 import QtQuick
 import QtQuick.Controls
 
-import ColorLines 1.0
-
 TableView {
     id: field
 
-    property int score: fieldClass.score
+    property int score: PlayingField.score
 
-    PlayingField {
-        id: fieldClass
-    }
-
-    model: fieldClass
+    model: PlayingField
 
     delegate: Rectangle {
         id: cell
@@ -32,12 +26,13 @@ TableView {
 
             Rectangle {
                 id: ball
-                color: "#DB37BC"
+                color: PlayingField.getColor(row, column)
                 width: cell.width - 10
                 height: cell.height - 10
                 radius: 100
                 anchors.centerIn: parent
                 border.color: "transparent"
+                visible: !PlayingField.isEmptyCell(row, column)
 
                 MouseArea {
                     id: ballArea

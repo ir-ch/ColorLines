@@ -2,6 +2,9 @@
 #define PLAYINGFIELD_H
 
 #include <QAbstractTableModel>
+#include <QColor>
+#include <QMap>
+#include <QPair>
 
 class PlayingField : public QAbstractTableModel
 {
@@ -24,11 +27,22 @@ public:
 
     void setScore(const int aValue);
 
+    Q_INVOKABLE void fillRandomCells();
+
+    Q_INVOKABLE QColor getColor(int aRowIndex, int aColumnIndex);
+
+    Q_INVOKABLE bool isEmptyCell(int aRowIndex, int aColumnIndex);
+
+protected:
+
+    QColor generateRandomColor();
+
 signals:
     void scoreChanged();
 
 private:
     int myScore;
+    QMap<QPair<int, int>, QColor> myFilledCells;
 };
 
 #endif // PLAYINGFIELD_H

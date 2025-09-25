@@ -1,5 +1,6 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
+#include <QQmlContext>
 
 #include <PlayingField.h>
 
@@ -8,7 +9,9 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
 
     QQmlApplicationEngine engine;
-    qmlRegisterType<PlayingField>("ColorLines", 1, 0, "PlayingField");
+    PlayingField aPlayingField;
+    aPlayingField.fillRandomCells();
+    engine.rootContext()->setContextProperty("PlayingField", &aPlayingField);
     QObject::connect(
         &engine,
         &QQmlApplicationEngine::objectCreationFailed,
