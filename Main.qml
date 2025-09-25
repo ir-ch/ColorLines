@@ -1,5 +1,5 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import QtQuick.Layouts 1.2
 
 Window {
@@ -16,6 +16,7 @@ Window {
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
+        color: "#FFAA40"
 
         RowLayout {
             id: title
@@ -32,6 +33,7 @@ Window {
                 Layout.leftMargin: 20
                 background: Rectangle {
                     anchors.fill: score_title
+                    color: "#FFAA40"
                 }
             }
             TextField {

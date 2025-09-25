@@ -18,9 +18,9 @@ TableView {
         id: cell
         implicitWidth: field.width / 9
         implicitHeight: field.height / 9
-        border.width: 1
-        border.color: "#606060"
-        color: "#CDCDCD"
+        border.width: 0.5
+        border.color: "#FFAA40"
+        color: "#7B72D8"
         MouseArea {
             id: cellArea
             anchors.fill: parent
@@ -32,7 +32,7 @@ TableView {
 
             Rectangle {
                 id: ball
-                color: "#502040"
+                color: "#DB37BC"
                 width: cell.width - 10
                 height: cell.height - 10
                 radius: 100
