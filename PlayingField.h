@@ -6,6 +6,8 @@
 #include <QMap>
 #include <QPair>
 
+#define Cell QPair<int, int>
+
 class PlayingField : public QAbstractTableModel
 {
     Q_OBJECT
@@ -33,9 +35,20 @@ public:
 
     Q_INVOKABLE bool isEmptyCell(int aRowIndex, int aColumnIndex);
 
+    Q_INVOKABLE QList<QVariant> findWay(int aFirstRowIndex,
+                                        int aFirstColumnIndex,
+                                        int aSecondRowIndex,
+                                        int aSecondColumnIndex);
+
+    Q_INVOKABLE void insertBall(int aRowIndex, int aColumnIndex, QColor aColor);
+
+    Q_INVOKABLE QColor removeBall(int aRowIndex, int aColumnIndex);
+
 protected:
 
     QColor generateRandomColor();
+
+    void findNeighbours(QPair<int, int> aCurrentCell, QVector<QPair<int, int>>& aNeighbours);
 
 signals:
     void scoreChanged();

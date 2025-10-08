@@ -9,9 +9,10 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
 
     QQmlApplicationEngine engine;
-    PlayingField aPlayingField;
-    aPlayingField.fillRandomCells();
-    engine.rootContext()->setContextProperty("PlayingField", &aPlayingField);
+    qmlRegisterType<PlayingField>("BoardGame", 1, 0, "PlayingField");
+    /*PlayingField* aPlayingField = new PlayingField();
+    aPlayingField->fillRandomCells();
+    engine.rootContext()->setContextProperty("PlayingField", aPlayingField);*/
     QObject::connect(
         &engine,
         &QQmlApplicationEngine::objectCreationFailed,
